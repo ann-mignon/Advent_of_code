@@ -123,4 +123,28 @@ public class Util {
         }
         return i;
     }
+
+    /*
+     * Strip the specified leading and trailing character,
+     * inspired by Apache commons-lang
+     */
+    public static String strip(String s, char c) {
+        return stripEnd(stripStart(s, c), c);
+    }
+
+    public static String stripStart(String s, char c) {
+        int i = 0;
+        while (i < s.length() && s.charAt(i) == c) {
+            i++;
+        }
+        return s.substring(i);
+    }
+
+    public static String stripEnd(String s, char c) {
+        int end = s.length();
+        while (end > 0 && s.charAt(end - 1) == c) {
+            end--;
+        }
+        return s.substring(0, end);
+    }
 }

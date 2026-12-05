@@ -17,12 +17,6 @@ import static java.util.function.Function.identity;
 import static java.util.regex.Pattern.compile;
 
 public class lucka_5 extends Losning {
-    public static Function<Integer, Integer> bkFunc = (Integer scr) -> {
-        String scrStr = String.valueOf(scr);
-        int len = scrStr.length();
-        return len > 1 ? Integer.parseInt(scrStr.substring(0, scrStr.length() - 1)) : 0;
-    };
-
     public enum MwOp {
         APPEND((scr, k) -> scr * 10 + k, compile("^\\[(\\d+)]$")),
         MULT(Math::multiplyExact, compile("^\\[\\*(\\d+)]$")),
@@ -34,21 +28,9 @@ public class lucka_5 extends Losning {
                     String.valueOf(r))
             ), compile("^\\[(\\d+)->(\\d+)]$")),
         OCT((scr, k) -> Integer.parseInt(Integer.toString(scr, 8)), compile("\\[oct]")),
-        BKSPACE((scr, k) -> {
-            String scrStr = String.valueOf(scr);
-            int len = scrStr.length();
-            return len > 1 ? Integer.parseInt(scrStr.substring(0, scrStr.length() - 1)) : 0;
-        }, compile("\\[bksp]"));
+        BKSPACE((scr, k) -> Math.divideExact(scr, 10), compile("\\[bksp]"));
 
         private static final MwOp[] OPS = MwOp.values();
-
-        public BiFunction<Integer, Integer, Integer> getBiFunc() {
-            return biFunc;
-        }
-
-        public TriFunction<Integer, Integer, Integer, Integer> getTriFunc() {
-            return triFunc;
-        }
 
         private final BiFunction<Integer, Integer, Integer> biFunc;
         private final TriFunction<Integer, Integer, Integer, Integer> triFunc;
@@ -74,9 +56,6 @@ public class lucka_5 extends Losning {
                 m = mwOp.pattern.matcher(s);
                 if (m.matches()) {
                     Integer bNum = m.groupCount() > 0 ? Integer.parseInt(m.group(1)) : 0;
-                    if (mwOp == BKSPACE) {
-                        return bkFunc;
-                    }
                     if (m.groupCount() < 2 && mwOp.biFunc != null) {
                         return f -> mwOp.biFunc.apply(f, bNum);
                     }

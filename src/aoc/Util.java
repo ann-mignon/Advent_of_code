@@ -90,6 +90,40 @@ public class Util {
 
     public static long pow10(int n) { return _pow10[n]; }
 
+    public static int intPow(int bas, int exp) {
+        if (exp < 0) {
+            throw new IllegalArgumentException();
+        }
+        switch (bas) {
+            case 0:
+                return (exp == 0) ? 1 : 0;
+            case 1:
+                return 1;
+            case -1:
+                return ((exp & 1) == 0) ? 1 : -1;
+            case 2:
+                return (exp < Integer.SIZE) ? (1 << exp) : 0;
+            case -2:
+                if (exp < Integer.SIZE) {
+                    return ((exp & 1) == 0) ? (1 << exp) : -(1 << exp);
+                } else {
+                    return 0;
+                }
+            default:
+        }
+        for (int acc = 1; ; exp >>= 1) {
+            switch (exp) {
+                case 0:
+                    return acc;
+                case 1:
+                    return bas * acc;
+                default:
+                    acc *= ((exp & 1) == 0) ? 1 : bas;
+                    bas *= bas;
+            }
+        }
+    }
+
     public static int bino(int t, int n) throws ArithmeticException {
         long bino = 1;
         int i = 1;

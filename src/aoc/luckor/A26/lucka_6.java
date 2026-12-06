@@ -54,10 +54,6 @@ public class lucka_6 extends Losning {
         }
     }
 
-    int ord(Point pos) {
-        return pos.y * dim + pos.x;
-    }
-
     Predicate<Map.Entry<Integer, Set<Integer>>> nextP =
         fe -> (fe.getValue().size() == 2 || fe.getValue().size() == 3) &&
             !lampFalt.containsKey(fe.getKey());
@@ -153,10 +149,6 @@ public class lucka_6 extends Losning {
     public String svar() {
         trasslaUt();
 
-        int mOrd = intPow(dim, 2) / 2;
-        FaltLampa middle = lampFalt.values().stream()
-            .filter(fl -> ord(fl.pos) == mOrd).findFirst().orElse(null);
-
-        return String.valueOf(middle.id);
+        return String.valueOf(byPos(new Point(dim / 2, dim / 2)).id);
     }
 }
